@@ -1,0 +1,33 @@
+name: Upterm Público con Pasos Separados
+
+on:
+  workflow_dispatch:
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Iniciar Upterm (detached, público)
+        id: upterm
+        uses: owenthereal/action-upterm@v2
+        with:
+          limit-access-to-actor: false
+          detached: true
+          wait-timeout-minutes: 0
+
+      - name: Mostrar credenciales SSH
+        run: |
+          echo "=== Cadena de conexión SSH ==="
+          echo "${{ steps.upterm.outputs.ssh-command }}"
+          echo "==============================="
+
+      - name: Mantener run vivo
+        run: |
+          echo "Run activo. Conéctate por SSH usando la cadena mostrada arriba."
+          echo "El job se mantendrá hasta el límite de 6 horas o hasta que lo canceles."
+          sleep 21600  # 6 horas (límite máximo del runner)
