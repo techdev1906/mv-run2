@@ -5,12 +5,17 @@ on:
 
 jobs:
   debug:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     timeout-minutes: 360
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Asegurar PATH de Homebrew (macOS)
+        run: |
+          echo "/opt/homebrew/bin" >> "$GITHUB_PATH"
+          echo "/usr/local/bin" >> "$GITHUB_PATH"
 
       - name: Iniciar Upterm (detached, público)
         id: upterm
